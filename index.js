@@ -1,7 +1,8 @@
 const express = require('express');
 const sequelize = require('./database');
 const peliculaRoutes = require('./routes/peliculaRoutes');
-const logger = require('./logger'); 
+// Ahora apunta correctamente dentro de la carpeta middlewares
+const logger = require('./middlewares/logger'); 
 const jwt = require('jsonwebtoken'); 
 
 const app = express();
