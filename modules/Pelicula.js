@@ -1,6 +1,5 @@
-JavaScript
 const { DataTypes } = require('sequelize');
-const sequelize = require('../database'); 
+const sequelize = require('../database');
 
 const Pelicula = sequelize.define('Pelicula', {
   titulo: { 
@@ -14,12 +13,8 @@ const Pelicula = sequelize.define('Pelicula', {
     type: DataTypes.INTEGER 
   }
 }, {
-  // CONFIGURACIONES ADICIONALES CRUCIALES PARA TU SQLITE:
-  
   tableName: 'Peliculas', 
-  
   timestamps: false       
-                          
 });
 
 module.exports = Pelicula;

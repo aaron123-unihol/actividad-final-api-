@@ -1,20 +1,18 @@
 const express = require('express');
 const sequelize = require('./database');
 const peliculaRoutes = require('./routes/peliculaRoutes');
-// 1. CORRECCIÓN: Ajustamos la ruta porque logger.js está en la raíz de tu proyecto
 const logger = require('./logger'); 
 const jwt = require('jsonwebtoken'); 
 
 const app = express();
 const SECRET_KEY = "mi_clave_secreta"; 
 
-// 2. CONFIGURACIÓN: Definir el puerto dinámico para Render.com o usar 3000 localmente
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(logger); 
 
-// Endpoint de LOGIN (Paso de JWT)
+// Endpoint de LOGIN para obtener el Token JWT
 app.post('/login', (req, res) => {
     const { username, password } = req.body;
 
@@ -31,10 +29,10 @@ app.post('/login', (req, res) => {
     res.status(401).json({ mensaje: "Usuario o contraseña incorrectos" });
 });
 
-// Rutas protegidas mediante router.use(verificarToken) internamente
+// Enlace a la capa de rutas organizadas
 app.use('/peliculas', peliculaRoutes);
 
-// 3. CORRECCIÓN: Cambiar el puerto fijo 3000 por la variable PORT dinámia
+// Sincronización de Base de Datos y Arranque (Crea las tablas en Postgres automáticamente)
 sequelize.sync().then(() => {
     app.listen(PORT, () => console.log(`Servidor corriendo exitosamente en el puerto ${PORT}`));
 }).catch(err => {

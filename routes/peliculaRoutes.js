@@ -1,14 +1,11 @@
 const express = require('express');
 const router = express.Router();
 const peliculaService = require('../services/peliculaService');
-
-// 1. Importamos tu middleware JWT desde la raíz (subiendo un nivel desde 'routes/')
 const verificarToken = require('../auth'); 
 
-// 2. Aplicamos el middleware a nivel de router para proteger TODOS los endpoints automáticamente
 router.use(verificarToken);
 
-// GET -> /peliculas (Obtener todas)
+// GET -> /peliculas
 router.get('/', async (req, res) => {
   try {
     const peliculas = await peliculaService.getAll();
@@ -18,7 +15,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET -> /peliculas/:id (Obtener una por ID)
+// GET -> /peliculas/:id
 router.get('/:id', async (req, res) => {
   try {
     const peli = await peliculaService.getById(req.params.id);
@@ -28,7 +25,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// POST -> /peliculas (Crear una película)
+// POST -> /peliculas
 router.post('/', async (req, res) => {
   try {
     const nueva = await peliculaService.create(req.body);
@@ -38,7 +35,7 @@ router.post('/', async (req, res) => {
   }
 });
 
-// PUT -> /peliculas/:id (Actualizar una película)
+// PUT -> /peliculas/:id
 router.put('/:id', async (req, res) => {
   try {
     const actualizada = await peliculaService.update(req.params.id, req.body);
@@ -48,11 +45,10 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// DELETE -> /peliculas/:id (Eliminar una película)
+// DELETE -> /peliculas/:id
 router.delete('/:id', async (req, res) => {
   try {
     const borrada = await peliculaService.delete(req.params.id);
-    // Cambié el .send() por un mensaje JSON claro para que tus capturas de Postman se vean profesionales
     borrada ? res.json({ mensaje: 'Película eliminada correctamente' }) : res.status(404).json({ error: 'Película no encontrada' });
   } catch (error) {
     res.status(500).json({ error: 'Error al eliminar película', detalle: error.message });

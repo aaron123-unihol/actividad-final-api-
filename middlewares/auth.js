@@ -1,9 +1,9 @@
 const jwt = require('jsonwebtoken');
-const SECRET_KEY = 'mi_clave_secreta'; // En un proyecto real, usa variables de entorno
+const SECRET_KEY = 'mi_clave_secreta';
 
 const verificarToken = (req, res, next) => {
     const authHeader = req.headers['authorization'];
-    const token = authHeader && authHeader.split(' ')[1]; // Formato "Bearer TOKEN"
+    const token = authHeader && authHeader.split(' ')[1]; 
 
     if (!token) {
         return res.status(401).json({ mensaje: 'Token no proporcionado' });
