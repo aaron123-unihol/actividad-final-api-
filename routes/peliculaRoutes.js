@@ -1,7 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const peliculaService = require('../services/peliculaService');
-const verificarToken = require('../auth'); 
+// 👇 CORREGIDO: Ahora apunta correctamente dentro de la carpeta middlewares
+const verificarToken = require('../middlewares/auth'); 
 
 router.use(verificarToken);
 
