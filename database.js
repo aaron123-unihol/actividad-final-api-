@@ -7,7 +7,7 @@ const sequelize = new Sequelize(connectionString, {
   dialect: 'postgres',
   protocol: 'postgres',
   dialectOptions: {
-    // 🔒 IMPORTANTE: Esto es obligatorio para que Render acepte la conexión segura a Postgres
+    
     ssl: { 
       require: true, 
       rejectUnauthorized: false 

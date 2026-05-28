@@ -1,4 +1,4 @@
-const Pelicula = require('../modules/peliculas');
+const Pelicula = require('../modules/Pelicula');
 
 class PeliculaService {
   async getAll() { 
