@@ -1,7 +1,7 @@
 const { Sequelize } = require('sequelize');
 
 // Usará la variable de entorno de Render en la nube, o tu URL directa si estás en local
-const connectionString = process.env.DATABASE_URL || 'postgresql://peliculas:DSGuoduwxVhj6cFRDizl4ITac2eD9UJc@dpg-d8bqqtsp3tds73anocu0-a.oregon-postgres.render.com/apiPelicula';
+const connectionString = process.env.DATABASE_URL || 'postgresql://peliculas:Cc1HOKL7M1CM0GSpyuymi6rzi3D8ydmy@dpg-d8br65sp3tds73anubi0-a.oregon-postgres.render.com/apipeliculas_foob';
 
 const sequelize = new Sequelize(connectionString, {
   dialect: 'postgres',
